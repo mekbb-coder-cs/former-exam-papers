@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStar Telebirr — Full Project Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --gradient-start: #2b0849;
+            --gradient-mid: #24063c;
+            --gradient-end: #120220;
+            --accent-orange: #f97316;
+            --accent-pink: #ec4899;
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --accent-yellow: #facc15;
+            --accent-red: #f87171;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --code-bg: rgba(0, 0, 0, 0.35);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(160deg, var(--gradient-start) 0%, var(--gradient-mid) 40%, var(--gradient-end) 100%);
+            color: var(--text-primary);
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        /* ---- Ambient background shapes ---- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -120px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236,72,153,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 50px 24px 80px;
+        }
+
+        /* ---- Hero ---- */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .hero-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .hero-logo .bar { width: 6px; height: 28px; background: #fff; border-radius: 3px; }
+        .hero-logo .bar:nth-child(2) { opacity: 0.6; margin-top: 6px; }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ---- Section ---- */
+        section { margin-bottom: 48px; }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* ---- Glass card ---- */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 16px;
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .card ul, .card ol {
+            padding-left: 20px;
+        }
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* ---- Badges ---- */
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.04);
+        }
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ---- Code blocks ---- */
+        code {
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            background: var(--code-bg);
+            padding: 3px 7px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: var(--accent-blue);
+        }
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-secondary);
+        }
+        pre code .comment { color: var(--text-muted); }
+        pre code .keyword { color: var(--accent-pink); }
+        pre code .string { color: var(--accent-green); }
+        pre code .type { color: var(--accent-yellow); }
+
+        /* ---- Table ---- */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        th {
+            text-align: left;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: var(--text-secondary);
+        }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* ---- Endpoint card ---- */
+        .endpoint {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+        }
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .method {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .method-get { background: rgba(52,211,153,0.15); color: var(--accent-green); }
+        .method-post { background: rgba(249,115,22,0.15); color: var(--accent-orange); }
+        .endpoint-path {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+        .endpoint p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin: 0;
+        }
+
+        /* ---- Tree ---- */
+        .tree {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+        .tree .folder { color: var(--accent-yellow); font-weight: 600; }
+        .tree .file { color: var(--text-secondary); }
+        .tree .desc { color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 0.8rem; }
+
+        /* ---- Footer ---- */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .card { padding: 20px; }
+            pre { padding: 14px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- ===================== HERO ===================== -->
+    <div class="hero">
+        <div class="hero-logo"><div class="bar"></div><div class="bar"></div></div>
+        <h1>BookStar Marketplace</h1>
+        <p>A full-stack exam marketplace for the Telebirr SuperApp — built with React, Node.js, and SQLite in a single-day sprint.</p>
+    </div>
+
+    <!-- ===================== TECH STACK ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(249,115,22,0.15)">🛠</span> Tech Stack</div>
+        <div class="card">
+            <h3>Frontend</h3>
+            <div class="badges">
+                <span class="badge"><span class="dot" style="background:#61dafb"></span> React 18</span>
+                <span class="badge"><span class="dot" style="background:#bd34fe"></span> Vite 8</span>
+                <span class="badge"><span class="dot" style="background:#38bdf8"></span> Tailwind CSS v4</span>
+                <span class="badge"><span class="dot" style="background:#f97316"></span> React Router v6</span>
+                <span class="badge"><span class="dot" style="background:#5a29e4"></span> Axios</span>
+                <span class="badge"><span class="dot" style="background:#fff"></span> Lucide Icons</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Backend</h3>
+            <div class="badges">
+                <span class="badge"><span class="dot" style="background:#68a063"></span> Node.js</span>
+                <span class="badge"><span class="dot" style="background:#eee"></span> Express.js</span>
+                <span class="badge"><span class="dot" style="background:#003b57"></span> SQLite 3</span>
+                <span class="badge"><span class="dot" style="background:#f87171"></span> bcryptjs</span>
+                <span class="badge"><span class="dot" style="background:#facc15"></span> JSON Web Token</span>
+                <span class="badge"><span class="dot" style="background:#34d399"></span> telebirr-nodejs</span>
+                <span class="badge"><span class="dot" style="background:#94a3b8"></span> CORS</span>
+                <span class="badge"><span class="dot" style="background:#818cf8"></span> dotenv-flow</span>
+                <span class="badge"><span class="dot" style="background:#fb923c"></span> uuid</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>DevOps &amp; Tooling</h3>
+            <div class="badges">
+                <span class="badge"><span class="dot" style="background:#f97316"></span> concurrently</span>
+                <span class="badge"><span class="dot" style="background:#eee"></span> Git + GitHub</span>
+                <span class="badge"><span class="dot" style="background:#38bdf8"></span> Ngrok (Webhooks)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(236,72,153,0.15)">✨</span> Key Features</div>
+        <div class="card">
+            <ul>
+                <li><strong>Glassmorphism Auth UI</strong> — Stunning login &amp; register screens with translucent cards, deep purple gradients, and social icon decorations.</li>
+                <li><strong>JWT Authentication</strong> — Passwords hashed with <code>bcryptjs</code>. Tokens issued via <code>jsonwebtoken</code> and attached automatically via Axios interceptors.</li>
+                <li><strong>Role Selection</strong> — Users register as either a <strong>Student</strong> (Taker) or a <strong>Seller</strong> (Sharer).</li>
+                <li><strong>Protected Routes</strong> — The exam catalog, checkout, and payment pages are gated behind authentication. Unauthenticated users are redirected to login.</li>
+                <li><strong>Telebirr H5 Payment</strong> — Full integration with Telebirr's web checkout API. The backend generates a <code>toPayUrl</code> and the frontend redirects the browser. A webhook verifies RSA signatures on completion.</li>
+                <li><strong>Zero-Config SQLite</strong> — No database server installation required. Tables and mock exam data are auto-created on first startup.</li>
+                <li><strong>Mobile-First Design</strong> — The catalog view is constrained to <code>415px</code> to simulate the Telebirr SuperApp WebView.</li>
+                <li><strong>One-Command Startup</strong> — <code>npm start</code> from the root launches both servers simultaneously via <code>concurrently</code>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================== DATABASE SCHEMA ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(56,189,248,0.15)">🗄</span> Database Schema (SQLite)</div>
+
+        <div class="card">
+            <h3>users</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>id</code></td><td>TEXT</td><td>PRIMARY KEY</td></tr>
+                        <tr><td><code>phone_number</code></td><td>TEXT</td><td>UNIQUE, NOT NULL</td></tr>
+                        <tr><td><code>password</code></td><td>TEXT</td><td>NOT NULL (bcrypt hash)</td></tr>
+                        <tr><td><code>role</code></td><td>TEXT</td><td>NOT NULL, DEFAULT 'Taker'</td></tr>
+                        <tr><td><code>created_at</code></td><td>DATETIME</td><td>DEFAULT CURRENT_TIMESTAMP</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>exams</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>id</code></td><td>TEXT</td><td>PRIMARY KEY</td></tr>
+                        <tr><td><code>title</code></td><td>TEXT</td><td>NOT NULL</td></tr>
+                        <tr><td><code>course_code</code></td><td>TEXT</td><td>NOT NULL</td></tr>
+                        <tr><td><code>price</code></td><td>REAL</td><td>NOT NULL</td></tr>
+                        <tr><td><code>file_path</code></td><td>TEXT</td><td>NOT NULL</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>orders</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>id</code></td><td>TEXT</td><td>PRIMARY KEY</td></tr>
+                        <tr><td><code>out_trade_no</code></td><td>TEXT</td><td>UNIQUE, NOT NULL</td></tr>
+                        <tr><td><code>user_id</code></td><td>TEXT</td><td>FK → users.id</td></tr>
+                        <tr><td><code>exam_id</code></td><td>TEXT</td><td>FK → exams.id</td></tr>
+                        <tr><td><code>amount</code></td><td>REAL</td><td>NOT NULL</td></tr>
+                        <tr><td><code>status</code></td><td>TEXT</td><td>DEFAULT 'PENDING'</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== API ENDPOINTS ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(52,211,153,0.15)">🔌</span> API Endpoints</div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-post">POST</span>
+                <span class="endpoint-path">/api/auth/register</span>
+            </div>
+            <p>Registers a new user. Accepts <code>phoneNumber</code>, <code>password</code>, and <code>role</code>. Returns a JWT token and user object.</p>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-post">POST</span>
+                <span class="endpoint-path">/api/auth/login</span>
+            </div>
+            <p>Authenticates an existing user. Accepts <code>phoneNumber</code> and <code>password</code>. Returns a JWT token and user object.</p>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-get">GET</span>
+                <span class="endpoint-path">/api/exams</span>
+            </div>
+            <p>Returns the list of all available exams (id, title, course_code, price). File paths are excluded for security.</p>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-post">POST</span>
+                <span class="endpoint-path">/api/payment/initiate</span>
+            </div>
+            <p>Creates a new order and initiates the Telebirr H5 checkout. Accepts <code>examId</code> and <code>phoneNumber</code>. Returns a <code>toPayUrl</code> for browser redirect.</p>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-post">POST</span>
+                <span class="endpoint-path">/api/payment/notify</span>
+            </div>
+            <p>Webhook endpoint called by Telebirr after payment. Verifies the RSA signature and updates the order status to <code>COMPLETED</code> or <code>FAILED</code>.</p>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-get">GET</span>
+                <span class="endpoint-path">/api/exams/download/:orderId</span>
+            </div>
+            <p>Authorizes file download after verifying the order is <code>COMPLETED</code>. Returns the file path for delivery.</p>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <span class="method method-get">GET</span>
+                <span class="endpoint-path">/api/health</span>
+            </div>
+            <p>Health check endpoint. Returns <code>{ status: "ok" }</code>.</p>
+        </div>
+    </section>
+
+    <!-- ===================== AUTH FLOW ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(250,204,21,0.15)">🔐</span> Authentication Flow</div>
+        <div class="card">
+            <ol>
+                <li>User visits the app and is redirected to <code>/login</code> by the <strong>ProtectedRoute</strong> component.</li>
+                <li>User clicks "Register" and fills in phone number, password, and role (Student / Seller).</li>
+                <li>Frontend sends a <code>POST</code> to <code>/api/auth/register</code>.</li>
+                <li>Backend hashes the password with <code>bcryptjs</code> (10 salt rounds), stores the user in SQLite, and signs a JWT token valid for 7 days.</li>
+                <li>Frontend receives the token, stores it in <code>localStorage</code>, and redirects to the protected catalog (<code>/</code>).</li>
+                <li>An <strong>Axios interceptor</strong> automatically attaches the <code>Bearer</code> token to all subsequent API requests.</li>
+                <li>If any API returns <code>401 Unauthorized</code>, the interceptor clears <code>localStorage</code> and redirects back to <code>/login</code>.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===================== PAYMENT FLOW ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(249,115,22,0.15)">💳</span> Payment Flow (Telebirr H5)</div>
+        <div class="card">
+            <ol>
+                <li>User selects an exam from the catalog and taps "Buy Now".</li>
+                <li>User enters their phone number on the Checkout page and submits.</li>
+                <li>Frontend sends a <code>POST</code> to <code>/api/payment/initiate</code> with the exam ID and phone number.</li>
+                <li>Backend creates a <code>PENDING</code> order in the database, generates a unique <code>outTradeNo</code>, and calls the Telebirr SDK to get a <code>toPayUrl</code>.</li>
+                <li>Frontend redirects the browser to the Telebirr checkout page.</li>
+                <li>After payment, Telebirr calls our webhook at <code>/api/payment/notify</code>. The backend verifies the RSA signature and updates the order to <code>COMPLETED</code>.</li>
+                <li>The user is redirected back to <code>/payment/success</code> which displays the confirmation and download link.</li>
+            </ol>
+            <p style="margin-top: 16px;"><strong>Mock Mode:</strong> If Telebirr API keys are not configured, the system automatically uses a mock flow — the payment is simulated and the user is redirected directly to the success page.</p>
+        </div>
+    </section>
+
+    <!-- ===================== PROJECT STRUCTURE ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(139,92,246,0.15)">📂</span> Project Structure</div>
+        <div class="card">
+            <div class="tree">
+<pre><code><span class="folder">bookstar-telebirr/</span>
+├── <span class="file">package.json</span>          <span class="desc">← root: concurrently script</span>
+├── <span class="file">.gitignore</span>
+├── <span class="file">index.html</span>            <span class="desc">← this documentation file</span>
+│
+├── <span class="folder">backend/</span>
+│   ├── <span class="file">server.js</span>         <span class="desc">← Express entry point</span>
+│   ├── <span class="file">db.js</span>             <span class="desc">← SQLite connection + auto-init</span>
+│   ├── <span class="file">.env</span>              <span class="desc">← Telebirr keys &amp; config</span>
+│   ├── <span class="file">bookstar.sqlite</span>   <span class="desc">← auto-generated database file</span>
+│   ├── <span class="file">package.json</span>
+│   └── <span class="folder">routes/</span>
+│       ├── <span class="file">auth.js</span>       <span class="desc">← /api/auth/login &amp; register</span>
+│       ├── <span class="file">exams.js</span>      <span class="desc">← /api/exams catalog &amp; download</span>
+│       └── <span class="file">payment.js</span>    <span class="desc">← /api/payment/initiate &amp; notify</span>
+│
+└── <span class="folder">frontend/</span>
+    ├── <span class="file">index.html</span>
+    ├── <span class="file">vite.config.js</span>
+    ├── <span class="file">package.json</span>
+    └── <span class="folder">src/</span>
+        ├── <span class="file">main.jsx</span>          <span class="desc">← React entry</span>
+        ├── <span class="file">App.jsx</span>           <span class="desc">← Routes &amp; ProtectedRoute</span>
+        ├── <span class="file">api.js</span>            <span class="desc">← Axios client + JWT interceptor</span>
+        ├── <span class="file">index.css</span>         <span class="desc">← Tailwind + custom styles</span>
+        ├── <span class="folder">pages/</span>
+        │   ├── <span class="file">LoginPage.jsx</span>     <span class="desc">← Glassmorphism login</span>
+        │   └── <span class="file">RegisterPage.jsx</span>  <span class="desc">← Glassmorphism register</span>
+        └── <span class="folder">components/</span>
+            ├── <span class="file">AuthBackground.jsx</span>    <span class="desc">← Shared purple background</span>
+            ├── <span class="file">ExamCatalog.jsx</span>       <span class="desc">← Exam listing UI</span>
+            ├── <span class="file">CheckoutProcess.jsx</span>   <span class="desc">← Payment form</span>
+            └── <span class="file">PaymentSuccess.jsx</span>    <span class="desc">← Confirmation screen</span></code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SETUP INSTRUCTIONS ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(52,211,153,0.15)">⚙️</span> Setup &amp; Run Instructions</div>
+        <div class="card">
+            <h3>1. Clone the Repository</h3>
+<pre><code>git clone https://github.com/YOUR_USERNAME/bookstar-telebirr.git
+cd bookstar-telebirr</code></pre>
+        </div>
+        <div class="card">
+            <h3>2. Install All Dependencies</h3>
+<pre><code><span class="comment"># Install root (concurrently)</span>
+npm install
+
+<span class="comment"># Install backend dependencies</span>
+cd backend && npm install && cd ..
+
+<span class="comment"># Install frontend dependencies</span>
+cd frontend && npm install && cd ..</code></pre>
+        </div>
+        <div class="card">
+            <h3>3. Configure Environment Variables (Optional)</h3>
+            <p>Edit <code>backend/.env</code> to add your real Telebirr API keys. If left as defaults, the app runs in <strong>mock payment mode</strong>.</p>
+<pre><code>TELEBIRR_APP_ID=your_telebirr_app_id
+TELEBIRR_APP_KEY=your_telebirr_app_key
+TELEBIRR_SHORT_CODE=your_short_code
+TELEBIRR_PUBLIC_KEY=your_public_key
+TELEBIRR_PRIVATE_KEY=your_private_key
+TELEBIRR_NOTIFY_URL=https://your-ngrok-url/api/payment/notify</code></pre>
+        </div>
+        <div class="card">
+            <h3>4. Start Both Servers</h3>
+<pre><code>npm start</code></pre>
+            <p>This launches the Express backend on <code>http://localhost:5000</code> and the Vite frontend on <code>http://localhost:5173</code> simultaneously.</p>
+        </div>
+        <div class="card">
+            <h3>5. Open in Browser</h3>
+            <p>Navigate to <code>http://localhost:5173</code>. You will be redirected to the Login page. Click <strong>Register</strong>, create an account, and start exploring the exam marketplace!</p>
+        </div>
+    </section>
+
+    <!-- ===================== ENVIRONMENT VARIABLES ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(248,113,113,0.15)">🔑</span> Environment Variables Reference</div>
+        <div class="card">
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Variable</th><th>Description</th><th>Default</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>PORT</code></td><td>Express server port</td><td><code>5000</code></td></tr>
+                        <tr><td><code>JWT_SECRET</code></td><td>Secret key for signing JWT tokens</td><td><code>super_secret_bookstar_key_2024</code></td></tr>
+                        <tr><td><code>TELEBIRR_APP_ID</code></td><td>Telebirr application ID</td><td>—</td></tr>
+                        <tr><td><code>TELEBIRR_APP_KEY</code></td><td>Telebirr application key</td><td>—</td></tr>
+                        <tr><td><code>TELEBIRR_SHORT_CODE</code></td><td>Telebirr merchant short code</td><td>—</td></tr>
+                        <tr><td><code>TELEBIRR_PUBLIC_KEY</code></td><td>RSA public key for signature verification</td><td>—</td></tr>
+                        <tr><td><code>TELEBIRR_PRIVATE_KEY</code></td><td>RSA private key for request signing</td><td>—</td></tr>
+                        <tr><td><code>TELEBIRR_NOTIFY_URL</code></td><td>Public URL for webhook (use Ngrok)</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MOCK DATA ===================== -->
+    <section>
+        <div class="section-title"><span class="icon" style="background:rgba(56,189,248,0.15)">📋</span> Pre-loaded Mock Exams</div>
+        <div class="card">
+            <p>On first startup, the database automatically inserts these sample exams so you can test immediately:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Title</th><th>Course Code</th><th>Price (ETB)</th></tr></thead>
+                    <tbody>
+                        <tr><td>2024 SE Final</td><td>CoSc3101</td><td>50.00</td></tr>
+                        <tr><td>Data Structures Midterm</td><td>CoSc2011</td><td>35.00</td></tr>
+                        <tr><td>Database Management</td><td>CoSc3021</td><td>40.00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <div class="footer">
+        <p>BookStar Marketplace &copy; 2024 — Built for the Telebirr SuperApp ecosystem.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

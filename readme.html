@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStar Telebirr - Project Documentation</title>
+    <style>
+        :root {
+            --primary: #ec4899;
+            --secondary: #f97316;
+            --bg-dark: #1e1b4b;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2b0849 0%, #170529 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            color: #e2e8f0;
+        }
+
+        p {
+            color: var(--text-muted);
+        }
+
+        ul {
+            color: var(--text-muted);
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+            color: #38bdf8;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>BookStar Marketplace</h1>
+        <p>A mobile-first, full-stack marketplace for students to buy and share past exams, integrated seamlessly with the <strong>Telebirr SuperApp H5 API</strong>.</p>
+
+        <h2>🚀 Tech Stack</h2>
+        <div>
+            <span class="badge">React 18</span>
+            <span class="badge">Vite</span>
+            <span class="badge">Tailwind CSS v4</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">Express.js</span>
+            <span class="badge">SQLite</span>
+            <span class="badge">JWT Auth</span>
+        </div>
+
+        <h2>✨ Key Features</h2>
+        <ul>
+            <li><strong>Beautiful Glassmorphism UI:</strong> A stunning, responsive design featuring translucent cards, deep gradients, and fluid animations.</li>
+            <li><strong>Secure Authentication:</strong> JWT-based login and registration system with password hashing (bcrypt) and role selection (Taker vs. Sharer).</li>
+            <li><strong>Telebirr Integration:</strong> Implements the Telebirr H5 Commerce checkout flow and a secure backend webhook to verify RSA signatures for completed transactions.</li>
+            <li><strong>Zero-Config Database:</strong> Uses a local SQLite database (`bookstar.sqlite`) that auto-generates tables and mock exam data upon startup.</li>
+            <li><strong>Concurrently Setup:</strong> A unified root workspace that allows you to start both the frontend and backend with a single command.</li>
+        </ul>
+
+        <h2>⚙️ How to Run Locally</h2>
+        <p>You can launch the entire application seamlessly using the concurrent script.</p>
+        <ol>
+            <li>Open a terminal in the root directory (<code>bookstar-telebirr/</code>).</li>
+            <li>Run <code>npm install</code> to install the root dependencies.</li>
+            <li>Run <code>npm start</code> to simultaneously launch the backend API on port <code>5000</code> and the Vite frontend.</li>
+            <li>Visit the Local URL provided in the terminal (usually <code>http://localhost:5173</code>) to view the app!</li>
+        </ol>
+
+        <h2>📂 Project Structure</h2>
+        <ul>
+            <li><code>/frontend</code> - The React application. Entry point is <code>App.jsx</code>. Routing is handled via <code>react-router-dom</code>.</li>
+            <li><code>/backend</code> - The Node API. Contains <code>server.js</code>, SQLite configurations, and REST endpoints for Auth, Exams, and Payments.</li>
+            <li><code>/backend/bookstar.sqlite</code> - Your local database file. Delete this if you ever want to reset the database fresh!</li>
+        </ul>
+
+    </div>
+</div>
+
+</body>
+</html>
